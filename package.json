@@ -20,9 +20,6 @@
     },
     "capabilities": []
   },
-  "dependencies": {
-    "@moddable/pebbleproxy": "^1.0.0"
-  },
   "devDependencies": {
     "vitest": "^3.0.0",
     "eslint": "^9.0.0"
