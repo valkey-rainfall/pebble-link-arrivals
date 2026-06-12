@@ -1,0 +1,38 @@
+{
+  "name": "pebble-link-arrivals",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Sound Transit Link Light Rail arrival times for Pebble",
+  "author": "Rain Valentine <rsg000@gmail.com>",
+  "license": "MIT",
+  "pebble": {
+    "displayName": "Link Arrivals",
+    "uuid": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "projectType": "native",
+    "targetPlatforms": ["emery", "gabbro"],
+    "watchapp": {
+      "watchface": false
+    },
+    "resources": {
+      "media": []
+    },
+    "messageKeys": {
+      "STATION_ID": 0,
+      "ARRIVALS_JSON": 1,
+      "ERROR": 2,
+      "REQUEST_ARRIVALS": 3
+    },
+    "capabilities": ["location"]
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src/ tests/"
+  },
+  "devDependencies": {
+    "vitest": "^3.0.0",
+    "eslint": "^9.0.0"
+  }
+}
