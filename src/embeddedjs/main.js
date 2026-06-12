@@ -166,7 +166,7 @@ class AppBehavior extends Behavior {
     this.refreshView(application);
 
     try {
-      arrivals = await getArrivals(station.id, CONFIG.API_KEY);
+      arrivals = await getArrivals(station.stopIds, CONFIG.API_KEY);
     } catch (e) {
       errorMessage = "Connection error";
       arrivals = [];

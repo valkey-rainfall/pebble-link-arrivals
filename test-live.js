@@ -18,19 +18,20 @@ if (!station) {
   process.exit(1);
 }
 
-console.log(`\n🚊 Arrivals for ${station.name} (${station.id})`);
-console.log(`   Lines: ${station.lines.join(", ")}\n`);
+console.log(`\n🚊 Arrivals for ${station.name}`);
+console.log(`   Lines: ${station.lines.join(", ")}`);
+console.log(`   Stop IDs: ${station.stopIds.join(", ")}\n`);
 
 try {
-  const arrivals = await getArrivals(station.id, "TEST");
+  const arrivals = await getArrivals(station.stopIds, "TEST");
 
   if (arrivals.length === 0) {
     console.log("  No upcoming arrivals (service may not be running)");
   } else {
     arrivals.slice(0, 10).forEach((a) => {
-      const predicted = a.predicted ? "⏱" : "📅";
+      const icon = a.predicted ? "⏱" : "📅";
       const mins = a.minutesAway === 0 ? "NOW" : `${a.minutesAway} min`;
-      console.log(`  ${predicted} ${a.route} → ${a.headsign} — ${mins}`);
+      console.log(`  ${icon} ${a.route} → ${a.headsign} — ${mins}`);
     });
   }
   console.log("");
