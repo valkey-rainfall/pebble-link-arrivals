@@ -1,28 +1,9 @@
 /**
- * Phone-side code — handles API requests on behalf of the watch.
- * Runs on the connected phone via the Pebble mobile app.
+ * Phone-side code — provides network proxy for watch fetch() calls.
+ * The @moddable/pebbleproxy package transparently proxies HTTP requests
+ * from the watch through the phone's internet connection.
  */
-import { getArrivals } from "../common/api.js";
-import { CONFIG } from "../common/config.js";
+const moddableProxy = require("@moddable/pebbleproxy");
 
-Pebble.addEventListener("ready", () => {
-  console.log("pkjs: Phone JS ready");
-});
-
-Pebble.addEventListener("appmessage", async (event) => {
-  const stationId = event.payload.STATION_ID;
-  if (!stationId) return;
-
-  try {
-    const arrivals = await getArrivals(stationId, CONFIG.API_KEY);
-    const limited = arrivals.slice(0, CONFIG.MAX_ARRIVALS_DISPLAYED);
-
-    Pebble.sendAppMessage({
-      ARRIVALS_JSON: JSON.stringify(limited),
-    });
-  } catch (error) {
-    Pebble.sendAppMessage({
-      ERROR: error.message || "Failed to fetch arrivals",
-    });
-  }
-});
+Pebble.addEventListener("ready", moddableProxy.readyReceived);
+Pebble.addEventListener("appmessage", moddableProxy.appMessageReceived);
